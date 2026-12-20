@@ -1,0 +1,19 @@
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/instrument-serif/400.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white font-sans text-ink antialiased; }
+.display { @apply font-serif font-normal tracking-tight leading-[0.95]; }
+.pill { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-medium uppercase tracking-[0.12em] text-white shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)]; }
+.pill-light { @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-7 py-3 text-sm font-medium uppercase tracking-[0.12em] text-ink transition hover:-translate-y-0.5 hover:border-ink/40; }
+.field { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] outline-none transition focus:border-ink; }
+.wrap { @apply mx-auto w-full max-w-[1200px] px-6 md:px-10; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-8px) rotate(calc(var(--r,0deg) + 3deg)); } }
+.bob { animation: bob var(--d,5s) ease-in-out infinite; }
+@keyframes ray { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .bob { animation: none; } }
